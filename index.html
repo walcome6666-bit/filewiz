@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FileWiz — Global Smart Tools (15 Tools)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #060a13;
+      --surface: #0d1526;
+      --card: #121d33;
+      --card-hover: #172540;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --success: #10b981;
+      --support: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #10203e 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 70px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .top-brand-only {
+      width: calc(100% - 152px);
+      max-width: 100%;
+      margin: 0 auto 38px;
+      padding: 8px 0;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .top-brand-only {
+        width: calc(100% - 48px);
+      }
+    }
+
+    .top-brand-only h1 {
+      display: block;
+      width: 100%;
+      font-size: clamp(3.4rem, 11.5vw, 8.8rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #f59e0b, #c084fc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .filter-strip {
+      background: rgba(13, 21, 38, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill-btn:hover,
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .support-btn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .support-btn:hover {
+      background: var(--support);
+      color: #060a13;
+    }
+
+    .top-badge {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .ad-box {
+      background: rgba(13, 21, 38, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .ad-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .ad-slot-inner {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-radius: 12px;
+      background: rgba(6, 10, 19, 0.45);
+      padding: 10px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    @media (max-width: 960px) {
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: 0.2s;
+    }
+
+    .tool-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(96, 165, 250, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ready-tag {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .tool-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .tool-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    .tool-card p {
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    .open-btn {
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+
+    .open-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .workspace-modal {
+      display: none;
+      background: var(--surface);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .workspace-modal.open {
+      display: block;
+    }
+
+    .ws-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ws-header h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #93c5fd;
+    }
+
+    .close-ws {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dropzone {
+      background: var(--card);
+      border: 2px dashed rgba(96, 165, 250, 0.45);
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .dropzone:hover {
+      background: rgba(59, 130, 246, 0.08);
+      border-color: var(--primary);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary { background: var(--primary); }
+    .btn-success { background: var(--success); }
+
+    .ws-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #93c5fd;
+      min-height: 20px;
+    }
+
+    .ws-preview {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .ws-preview canvas,
+    .ws-preview img,
+    .ws-preview video {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 10px;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding-top: 10px;
+    }
+
+    .site-footer a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-brand-only">
+      <h1>FileWiz</h1>
+    </header>
+
+    <nav class="filter-strip">
+      <div class="filter-pills">
+        <button type="button" class="pill-btn active" data-filter="all" onclick="filterTools('all', this)">الكل (15)</button>
+        <button type="button" class="pill-btn" data-filter="pdf" onclick="filterTools('pdf', this)">أدوات PDF</button>
+        <button type="button" class="pill-btn" data-filter="image" onclick="filterTools('image', this)">أدوات الصور</button>
+        <button type="button" class="pill-btn" data-filter="video" onclick="filterTools('video', this)">أدوات الفيديو والنصوص</button>
+      </div>
+
+      <div class="nav-right">
+        <select id="langSelect" class="lang-select" aria-label="Language" onchange="setLanguage(this.value)">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+        </select>
+
+        <button type="button" id="supportBtn" class="support-btn" onclick="openSupport()">الدعم الفني</button>
+
+        <span id="globalBadge" class="top-badge">100% مجاني وعالمي</span>
+      </div>
+    </nav>
+
+    <aside class="ad-box" aria-label="Advertisement">
+      <span class="ad-label">AD</span>
+      <div id="ad-top" class="ad-slot-inner">
+        مساحة إعلانية علوية — ضع كود الإعلان أو البنر هنا
+      </div>
+    </aside>
+
+    <section id="workspace" class="workspace-modal">
+      <div class="ws-header">
+        <h2 id="ws-title">اسم الأداة</h2>
+        <button type="button" id="closeWsBtn" class="close-ws" onclick="closeWorkspace()">✕ إغلاق</button>
+      </div>
+      <div id="ws-body"></div>
+      <div id="ws-status" class="ws-status"></div>
+      <div id="ws-preview" class="ws-preview" style="display:none;"></div>
+    </section>
+
+    <main id="tools-grid" class="tools-grid">
+      <article class="tool-card" data-tool="imgs2pdf" data-cat="pdf">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">PDF</span>
+          </div>
+          <h3>تحويل الصور إلى PDF</h3>
+          <p>اجمع صورك في ملف PDF احترافي مع التحكم الكامل في الترتيب والمقاس والاتجاه والهوامش وجودة الضغط.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('imgs2pdf')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="compress" data-cat="image">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">IMG</span>
+          </div>
+          <h3>ضغط الصور الذكي</h3>
+          <p>قلل حجم الصور مع الحفاظ على وضوحها وبدّل بين JPEG و WEBP و PNG مع عرض نسبة التوفير الفورية.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('compress')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="merge" data-cat="pdf">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">PDF</span>
+          </div>
+          <h3>دمج ملفات PDF</h3>
+          <p>ادمج عدة ملفات PDF في مستند واحد مرتب بسهولة وسرعة فائقة داخل المتصفح.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('merge')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="resize" data-cat="image">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">IMG</span>
+          </div>
+          <h3>تغيير مقاسات الصور</h3>
+          <p>عدّل أبعاد الصور بالبكسل أو النسبة المئوية دفعة واحدة لتناسب السوشيال ميديا والمواقع.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('resize')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="vidframe" data-cat="video">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">VID</span>
+          </div>
+          <h3>استخراج لقطات من الفيديو</h3>
+          <p>أوقف الفيديو عند أي ثانية والتقط صورة ثابتة عالية الجودة بصيغة PNG أو JPG مباشرة في المتصفح.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('vidframe')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="split" data-cat="pdf">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">PDF</span>
+          </div>
+          <h3>تقسيم ملفات PDF</h3>
+          <p>استخرج نطاق صفحات محدد أو افصل كل صفحة في ملف PDF مستقل بسرعة وأمان داخل المتصفح.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('split')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="rotate" data-cat="pdf">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">PDF</span>
+          </div>
+          <h3>تدوير صفحات PDF</h3>
+          <p>لف صفحات ملف PDF بزاوية 90° أو 180° أو 270° محلياً داخل المتصفح وحفظ النسخة المعدلة.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('rotate')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="numbers" data-cat="pdf">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">PDF</span>
+          </div>
+          <h3>ترقيم صفحات PDF</h3>
+          <p>إضافة أرقام الصفحات تلقائياً أعلى أو أسفل كل صفحة في ملف PDF بخط واضح.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('numbers')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="crop" data-cat="image">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">IMG</span>
+          </div>
+          <h3>قص الصور</h3>
+          <p>اقتطاع الصور بنسب جاهزة مثل 1:1 و16:9 و9:16 مع تحكم كامل في الإزاحة والحجم.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('crop')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="filters" data-cat="image">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">IMG</span>
+          </div>
+          <h3>فلاتر وتحسين الصور</h3>
+          <p>تعديل السطوع والتباين والتشبع اللوني أو تطبيق فلاتر جاهزة مع معاينة فورية.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('filters')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="qr" data-cat="image">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">QR</span>
+          </div>
+          <h3>مولّد QR Code</h3>
+          <p>إنشاء رمز QR فوري لأي رابط أو نص عربي وإنجليزي وتنزيله بصيغة PNG.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('qr')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="text" data-cat="video">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">TXT</span>
+          </div>
+          <h3>منظف ومحلل النصوص</h3>
+          <p>تنظيف المسافات الزائدة، حذف الأسطر الفارغة أو المكررة، وحساب الكلمات والأحرف.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('text')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="pdf2text" data-cat="pdf">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">PDF</span>
+          </div>
+          <h3>استخراج نصوص PDF</h3>
+          <p>اقرأ واستخرج النصوص من صفحات ملف PDF محلياً في المتصفح وانسخها بضغطة واحدة.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('pdf2text')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="img2b64" data-cat="image">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">B64</span>
+          </div>
+          <h3>تحويل الصور إلى Base64</h3>
+          <p>حوّل أي صورة إلى سلسلة Base64 جاهزة للاستخدام في الكود والصفحات مع نسخ فوري.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('img2b64')">فتح الأداة الآن ←</button>
+      </article>
+
+      <article class="tool-card" data-tool="passgen" data-cat="video">
+        <div>
+          <div class="card-top">
+            <span class="ready-tag">جاهز للاستخدام</span>
+            <span class="tool-icon">PWD</span>
+          </div>
+          <h3>مُنشئ كلمات مرور قوية</h3>
+          <p>ولّد كلمات مرور عشوائية قوية بالطول المطلوب مع رموز وأرقام وحروف ونسخ سريع.</p>
+        </div>
+        <button type="button" class="open-btn" onclick="openTool('passgen')">فتح الأداة الآن ←</button>
+      </article>
+    </main>
+
+    <aside class="ad-box" aria-label="Bottom Advertisement">
+      <span class="ad-label">AD</span>
+      <div id="ad-bottom" class="ad-slot-inner">
+        مساحة إعلانية سفلية — ضع كود الإعلان أو البنر هنا
+      </div>
+    </aside>
+
+    <footer class="site-footer">
+      FileWiz · <a href="mailto:walcame6666@gmail.com">walcame6666@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const SUPPORT_WEBHOOK_URL = "";
+    const FALLBACK_EMAIL_ENDPOINT = "https://formsubmit.co/ajax/walcame6666@gmail.com";
+
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        all: "الكل (15)",
+        pdf: "أدوات PDF",
+        image: "أدوات الصور",
+        video: "أدوات الفيديو والنصوص",
+        supportBtn: "الدعم الفني",
+        badge: "100% مجاني وعالمي",
+        ready: "جاهز للاستخدام",
+        openBtn: "فتح الأداة الآن ←",
+        closeBtn: "✕ إغلاق",
+        supportTitle: "الدعم الفني والإبلاغ عن عطل",
+        toolField: "الأداة أو القسم",
+        issueField: "وصف العطل أو المشكلة",
+        sendSupport: "إرسال البلاغ",
+        adTop: "مساحة إعلانية علوية — ضع كود الإعلان أو البنر هنا",
+        adBottom: "مساحة إعلانية سفلية — ضع كود الإعلان أو البنر هنا",
+        tools: {
+          imgs2pdf: ["تحويل الصور إلى PDF", "اجمع صورك في ملف PDF احترافي مع تحكم كامل في الترتيب والمقاس والاتجاه والهوامش."],
+          compress: ["ضغط الصور الذكي", "قلل حجم الصور مع الحفاظ على وضوحها وبدّل بين JPEG و WEBP مع عرض نسبة التوفير."],
+          merge: ["دمج ملفات PDF", "ادمج عدة ملفات PDF في مستند واحد مرتب بسهولة وسرعة فائقة داخل المتصفح."],
+          resize: ["تغيير مقاسات الصور", "عدّل أبعاد الصور بالبكسل لتناسب السوشيال ميديا والمواقع."],
+          vidframe: ["استخراج لقطات من الفيديو", "أوقف الفيديو عند أي ثانية والتقط صورة ثابتة عالية الجودة بصيغة PNG."],
+          split: ["تقسيم ملفات PDF", "استخرج نطاق صفحات محدد من ملف PDF بسرعة وأمان داخل المتصفح."],
+          rotate: ["تدوير صفحات PDF", "لف صفحات ملف PDF بزاوية 90° أو 180° أو 270° وحفظ النسخة المعدلة."],
+          numbers: ["ترقيم صفحات PDF", "إضافة أرقام الصفحات تلقائياً أسفل كل صفحة في ملف PDF بخط واضح."],
+          crop: ["قص الصور", "اقتطاع الصور بنسب جاهزة مثل 1:1 و16:9 و9:16 مع تحكم كامل في الحجم."],
+          filters: ["فلاتر وتحسين الصور", "تعديل السطوع والتباين والتشبع اللوني مع معاينة فورية."],
+          qr: ["مولّد QR Code", "إنشاء رمز QR فوري لأي رابط أو نص وتنزيله بصيغة PNG."],
+          text: ["منظف ومحلل النصوص", "تنظيف المسافات الزائدة، حذف الأسطر الفارغة، وحساب الكلمات والأحرف."],
+          pdf2text: ["استخراج نصوص PDF", "اقرأ واستخرج النصوص من صفحات ملف PDF محلياً وانسخها بضغطة واحدة."],
+          img2b64: ["تحويل الصور إلى Base64", "حوّل أي صورة إلى سلسلة Base64 جاهزة للكود مع نسخ فوري."],
+          passgen: ["مُنشئ كلمات مرور قوية", "ولّد كلمات مرور عشوائية قوية بالطول المطلوب مع نسخ سريع."]
+        }
+      },
+      en: {
+        dir: "ltr",
+        all: "All (15)",
+        pdf: "PDF Tools",
+        image: "Image Tools",
+        video: "Video & Text Tools",
+        supportBtn: "Support",
+        badge: "100% Free & Global",
+        ready: "Ready",
+        openBtn: "Open Tool →",
+        closeBtn: "✕ Close",
+        supportTitle: "Support & Issue Report",
+        toolField: "Tool / Section",
+        issueField: "Describe the issue",
+        sendSupport: "Send Report",
+        adTop: "Top Ad Slot — Place your ad code or banner here",
+        adBottom: "Bottom Ad Slot — Place your ad code or banner here",
+        tools: {
+          imgs2pdf: ["Images to PDF", "Combine images into a clean PDF document right in your browser."],
+          compress: ["Smart Image Compressor", "Reduce image size while keeping clarity in JPEG or WEBP."],
+          merge: ["Merge PDF Files", "Combine multiple PDF files into one organized document locally."],
+          resize: ["Resize Images", "Adjust image width and height in pixels for web and social media."],
+          vidframe: ["Video Frame Extractor", "Pause at any second and capture a crisp PNG frame in-browser."],
+          split: ["Split PDF", "Extract a specific page range from a PDF document safely."],
+          rotate: ["Rotate PDF Pages", "Rotate PDF pages by 90°, 180°, or 270° and download."],
+          numbers: ["Number PDF Pages", "Automatically add page numbers at the bottom of each page."],
+          crop: ["Crop Images", "Crop images to ratios like 1:1, 16:9, or 9:16 with scale control."],
+          filters: ["Image Filters & Tune", "Adjust brightness, contrast, and saturation with live preview."],
+          qr: ["QR Code Generator", "Generate instant QR codes for any link or text and download PNG."],
+          text: ["Text Cleaner & Counter", "Clean extra spaces, remove empty lines, and count words/characters."],
+          pdf2text: ["PDF Text Extractor", "Extract text from PDF pages locally and copy with one click."],
+          img2b64: ["Image to Base64", "Convert any image into a Base64 string ready for code."],
+          passgen: ["Strong Password Generator", "Generate strong random passwords with custom length and copy."]
+        }
+      },
+      fr: {
+        dir: "ltr",
+        all: "Tout (15)",
+        pdf: "Outils PDF",
+        image: "Outils Image",
+        video: "Vidéo & Texte",
+        supportBtn: "Support",
+        badge: "100% Gratuit & Mondial",
+        ready: "Prêt",
+        openBtn: "Ouvrir l'outil →",
+        closeBtn: "✕ Fermer",
+        supportTitle: "Support & Signalement",
+        toolField: "Outil / Section",
+        issueField: "Décrivez le problème",
+        sendSupport: "Envoyer",
+        adTop: "Emplacement pub haut — Ajoutez votre code publicitaire ici",
+        adBottom: "Emplacement pub bas — Ajoutez votre code publicitaire ici",
+        tools: {
+          imgs2pdf: ["Images vers PDF", "Assemblez vos images dans un PDF directement dans le navigateur."],
+          compress: ["Compression d'image", "Réduisez la taille des images en JPEG ou WEBP avec aperçu."],
+          merge: ["Fusionner PDF", "Combinez plusieurs fichiers PDF en un seul document."],
+          resize: ["Redimensionner images", "Modifiez la largeur et la hauteur en pixels facilement."],
+          vidframe: ["Capture vidéo", "Mettez en pause à tout moment et exportez une image PNG."],
+          split: ["Diviser PDF", "Extrayez une plage de pages d'un fichier PDF."],
+          rotate: ["Pivoter PDF", "Tournez les pages PDF à 90°, 180° ou 270°."],
+          numbers: ["Numéroter PDF", "Ajoutez automatiquement les numéros de page en bas."],
+          crop: ["Recadrer images", "Recadrez aux formats 1:1, 16:9 ou 9:16."],
+          filters: ["Filtres d'image", "Réglez luminosité, contraste et saturation en direct."],
+          qr: ["Générateur QR Code", "Créez un QR code pour tout lien ou texte et téléchargez en PNG."],
+          text: ["Nettoyeur de texte", "Supprimez les espaces en trop et les lignes vides, comptez les mots."],
+          pdf2text: ["Extraction texte PDF", "Extrayez le texte d'un PDF localement et copiez-le."],
+          img2b64: ["Image vers Base64", "Convertissez une image en chaîne Base64 prête à l'emploi."],
+          passgen: ["Générateur mot de passe", "Générez des mots de passe robustes selon la longueur voulue."]
+        }
+      },
+      es: {
+        dir: "ltr",
+        all: "Todo (15)",
+        pdf: "Herramientas PDF",
+        image: "Herramientas Imagen",
+        video: "Video y Texto",
+        supportBtn: "Soporte",
+        badge: "100% Gratis y Global",
+        ready: "Listo",
+        openBtn: "Abrir herramienta →",
+        closeBtn: "✕ Cerrar",
+        supportTitle: "Soporte y Reporte de Fallos",
+        toolField: "Herramienta / Sección",
+        issueField: "Describe el problema",
+        sendSupport: "Enviar reporte",
+        adTop: "Espacio publicitario superior — Coloca tu código aquí",
+        adBottom: "Espacio publicitario inferior — Coloca tu código aquí",
+        tools: {
+          imgs2pdf: ["Imágenes a PDF", "Une tus imágenes en un archivo PDF en el navegador."],
+          compress: ["Compresor de imágenes", "Reduce el peso de tus imágenes en JPEG o WEBP."],
+          merge: ["Unir archivos PDF", "Combina varios PDF en un solo documento fácilmente."],
+          resize: ["Redimensionar imágenes", "Cambia el ancho y alto en píxeles para redes o web."],
+          vidframe: ["Capturar fotograma", "Pausa el video en cualquier segundo y guarda en PNG."],
+          split: ["Dividir PDF", "Extrae un rango de páginas específico de un PDF."],
+          rotate: ["Rotar páginas PDF", "Gira páginas PDF 90°, 180° o 270° y descarga."],
+          numbers: ["Numerar páginas PDF", "Añade números de página automáticamente al pie."],
+          crop: ["Recortar imágenes", "Recorta imágenes en proporciones 1:1, 16:9 o 9:16."],
+          filters: ["Filtros de imagen", "Ajusta brillo, contraste y saturación al instante."],
+          qr: ["Generador de QR", "Crea códigos QR para enlaces o texto y descárgalos en PNG."],
+          text: ["Limpiador de texto", "Limpia espacios extra, elimina líneas vacías y cuenta palabras."],
+          pdf2text: ["Extraer texto de PDF", "Extrae texto de un PDF localmente y cópialo."],
+          img2b64: ["Imagen a Base64", "Convierte cualquier imagen a texto Base64 para código."],
+          passgen: ["Generador de contraseñas", "Crea contraseñas seguras con la longitud que elijas."]
+        }
+      },
+      de: {
+        dir: "ltr",
+        all: "Alle (15)",
+        pdf: "PDF-Tools",
+        image: "Bild-Tools",
+        video: "Video & Text",
+        supportBtn: "Support",
+        badge: "100% Kostenlos & Global",
+        ready: "Bereit",
+        openBtn: "Tool öffnen →",
+        closeBtn: "✕ Schließen",
+        supportTitle: "Support & Fehlermeldung",
+        toolField: "Tool / Bereich",
+        issueField: "Problem beschreiben",
+        sendSupport: "Meldung senden",
+        adTop: "Oberer Werbeplatz — Werbecode hier einfügen",
+        adBottom: "Unterer Werbeplatz — Werbecode hier einfügen",
+        tools: {
+          imgs2pdf: ["Bilder zu PDF", "Fügen Sie Bilder direkt im Browser zu einer PDF-Datei zusammen."],
+          compress: ["Bildkomprimierung", "Verkleinern Sie Bilddateien als JPEG oder WEBP mit Vorschau."],
+          merge: ["PDF zusammenfügen", "Kombinieren Sie mehrere PDF-Dateien lokal zu einer Datei."],
+          resize: ["Bilder skalieren", "Passen Sie Breite und Höhe in Pixeln für Web und Social Media an."],
+          vidframe: ["Video-Frame extrahieren", "Halten Sie das Video an und speichern Sie ein PNG-Standbild."],
+          split: ["PDF teilen", "Extrahieren Sie einen bestimmten Seitenbereich aus einer PDF."],
+          rotate: ["PDF-Seiten drehen", "Drehen Sie PDF-Seiten um 90°, 180° oder 270°."],
+          numbers: ["PDF-Seiten nummerieren", "Fügen Sie unten automatisch Seitenzahlen hinzu."],
+          crop: ["Bilder zuschneiden", "Schneiden Sie Bilder auf 1:1, 16:9 oder 9:16 zu."],
+          filters: ["Bildfilter & Tonwerte", "Helligkeit, Kontrast und Sättigung live anpassen."],
+          qr: ["QR-Code-Generator", "Erstellen Sie QR-Codes für Links oder Text als PNG."],
+          text: ["Textreiniger & Zähler", "Entfernen Sie überflüssige Leerzeichen und Leerzeilen."],
+          pdf2text: ["PDF-Text extrahieren", "Lesen Sie Text aus PDF-Seiten lokal aus und kopieren Sie ihn."],
+          img2b64: ["Bild zu Base64", "Wandeln Sie Bilder in einen Base64-String für Code um."],
+          passgen: ["Passwort-Generator", "Erstellen Sie starke Zufallspasswörter in gewünschter Länge."]
+        }
+      }
+    };
+
+    let currentLang = "ar";
+
+    function setLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "ar";
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll(".pill-btn").forEach((b) => {
+        const f = b.dataset.filter;
+        if (t[f]) b.textContent = t[f];
+      });
+
+      document.getElementById("supportBtn").textContent = t.supportBtn;
+      document.getElementById("globalBadge").textContent = t.badge;
+      document.getElementById("closeWsBtn").textContent = t.closeBtn;
+      document.getElementById("ad-top").textContent = t.adTop;
+      document.getElementById("ad-bottom").textContent = t.adBottom;
+
+      document.querySelectorAll(".ready-tag").forEach((el) => (el.textContent = t.ready));
+      document.querySelectorAll(".open-btn").forEach((el) => (el.textContent = t.openBtn));
+
+      document.querySelectorAll(".tool-card").forEach((card) => {
+        const key = card.dataset.tool;
+        const item = t.tools[key];
+        if (item) {
+          card.querySelector("h3").textContent = item[0];
+          card.querySelector("p").textContent = item[1];
+        }
+      });
+    }
+
+    function filterTools(cat, btn) {
+      document.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".tool-card").forEach((card) => {
+        card.style.display = (cat === "all" || card.dataset.cat === cat) ? "flex" : "none";
+      });
+    }
+
+    const ws = document.getElementById("workspace");
+    const wsTitle = document.getElementById("ws-title");
+    const wsBody = document.getElementById("ws-body");
+    const wsStatus = document.getElementById("ws-status");
+    const wsPreview = document.getElementById("ws-preview");
+
+    function closeWorkspace() {
+      ws.classList.remove("open");
+      wsBody.innerHTML = "";
+      wsStatus.textContent = "";
+      wsPreview.innerHTML = "";
+      wsPreview.style.display = "none";
+    }
+
+    function openSupport() {
+      const t = I18N[currentLang];
+      ws.classList.add("open");
+      wsStatus.textContent = "";
+      wsPreview.innerHTML = "";
+      wsPreview.style.display = "none";
+      ws.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      wsTitle.textContent = t.supportTitle;
+      wsBody.innerHTML = `
+        <div class="settings-grid">
+          <div class="field">
+            <label>${t.toolField}</label>
+            <input id="supTool" type="text" placeholder="PDF / IMG / QR..." />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label>${t.issueField}</label>
+          <textarea id="supMsg" placeholder="..."></textarea>
+        </div>
+        <div class="actions">
+          <button id="supSend" type="button" class="btn btn-primary">${t.sendSupport}</button>
+        </div>
+      `;
+
+      document.getElementById("supSend").onclick = async () => {
+        const toolName = document.getElementById("supTool").value.trim() || "General";
+        const details = document.getElementById("supMsg").value.trim();
+        if (!details) {
+          wsStatus.textContent = t.issueField;
+          return;
+        }
+
+        const payload = {
+          source: "FileWiz",
+          tool: toolName,
+          issue: details,
+          lang: currentLang,
+          time: new Date().toISOString()
+        };
+
+        const targetUrl = SUPPORT_WEBHOOK_URL || FALLBACK_EMAIL_ENDPOINT;
+        wsStatus.textContent = "...";
+
+        try {
+          const res = await fetch(targetUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (res.ok) {
+            wsStatus.textContent = SUPPORT_WEBHOOK_URL
+              ? "✔ Sent via Webhook"
+              : "✔ Sent to walcame6666@gmail.com (check inbox/spam to confirm first time)";
+          } else {
+            wsStatus.textContent = "Error sending report";
+          }
+        } catch (err) {
+          wsStatus.textContent = "Network error";
+        }
+      };
+    }
+
+    function triggerDownloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    function openTool(toolId) {
+      const t = I18N[currentLang];
+      ws.classList.add("open");
+      wsStatus.textContent = "";
+      wsPreview.innerHTML = "";
+      wsPreview.style.display = "none";
+      ws.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      if (t.tools[toolId]) {
+        wsTitle.textContent = t.tools[toolId][0];
+      }
+
+      if (toolId === "imgs2pdf") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>PDF</strong><input id="inp" type="file" accept="image/*" multiple hidden /></div>
+          <div class="actions"><button id="run" class="btn btn-success" disabled>PDF</button></div>
+        `;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), run = document.getElementById("run");
+        let files = [];
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => { files = Array.from(e.target.files); run.disabled = !files.length; wsStatus.textContent = `${files.length}`; };
+        run.onclick = async () => {
+          const pdfDoc = await PDFLib.PDFDocument.create();
+          for (const f of files) {
+            const bytes = new Uint8Array(await f.arrayBuffer());
+            const img = f.type.includes("png") ? await pdfDoc.embedPng(bytes) : await pdfDoc.embedJpg(bytes);
+            const page = pdfDoc.addPage([img.width, img.height]);
+            page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
+          }
+          triggerDownloadBlob(new Blob([await pdfDoc.save()], { type: "application/pdf" }), "filewiz-images.pdf");
+          wsStatus.textContent = "✔ filewiz-images.pdf";
+        };
+      } else if (toolId === "compress") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>IMG</strong><input id="inp" type="file" accept="image/*" hidden /></div>
+          <div class="settings-grid">
+            <div class="field"><label>%</label><input id="q" type="range" min="20" max="95" value="70" /></div>
+            <div class="field"><label>Format</label><select id="fmt"><option value="image/jpeg">JPEG</option><option value="image/webp">WEBP</option></select></div>
+          </div>
+          <div class="actions"><button id="run" class="btn btn-success" disabled>OK</button></div>
+        `;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), q = document.getElementById("q"), fmt = document.getElementById("fmt"), run = document.getElementById("run");
+        let file = null;
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => { file = e.target.files[0]; run.disabled = !file; if (file) wsStatus.textContent = `${(file.size/1024).toFixed(1)} KB`; };
+        run.onclick = () => {
+          const im = new Image();
+          im.onload = () => {
+            const cv = document.createElement("canvas");
+            cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+            cv.getContext("2d").drawImage(im, 0, 0);
+            cv.toBlob((b) => {
+              const ext = fmt.value.includes("webp") ? "webp" : "jpg";
+              triggerDownloadBlob(b, `compressed.${ext}`);
+              wsStatus.textContent = `${(file.size/1024).toFixed(1)} KB → ${(b.size/1024).toFixed(1)} KB`;
+            }, fmt.value, parseInt(q.value, 10) / 100);
+          };
+          im.src = URL.createObjectURL(file);
+        };
+      } else if (toolId === "merge") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>PDF</strong><input id="inp" type="file" accept="application/pdf,.pdf" multiple hidden /></div>
+          <div class="actions"><button id="run" class="btn btn-success" disabled>OK</button></div>
+        `;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), run = document.getElementById("run");
+        let files = [];
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => { files = Array.from(e.target.files); run.disabled = files.length < 2; wsStatus.textContent = `${files.length}`; };
+        run.onclick = async () => {
+          const merged = await PDFLib.PDFDocument.create();
+          for (const f of files) {
+            const src = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+            const copied = await merged.copyPages(src, src.getPageIndices());
+            copied.forEach((p) => merged.addPage(p));
+          }
+          triggerDownloadBlob(new Blob([await merged.save()], { type: "application/pdf" }), "merged.pdf");
+          wsStatus.textContent = "✔ merged.pdf";
+        };
+      } else if (toolId === "resize") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>IMG</strong><input id="inp" type="file" accept="image/*" hidden /></div>
+          <div class="settings-grid">
+            <div class="field"><label>W (px)</label><input id="w" type="number" value="800" /></div>
+            <div class="field"><label>H (px)</label><input id="h" type="number" value="600" /></div>
+          </div>
+          <div class="actions"><button id="run" class="btn btn-success" disabled>OK</button></div>
+        `;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), wEl = document.getElementById("w"), hEl = document.getElementById("h"), run = document.getElementById("run");
+        let file = null;
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => {
+          file = e.target.files[0]; run.disabled = !file;
+          if (file) {
+            const im = new Image();
+            im.onload = () => { wEl.value = im.naturalWidth; hEl.value = im.naturalHeight; };
+            im.src = URL.createObjectURL(file);
+          }
+        };
+        run.onclick = () => {
+          const im = new Image();
+          im.onload = () => {
+            const cv = document.createElement("canvas");
+            cv.width = parseInt(wEl.value, 10) || 800; cv.height = parseInt(hEl.value, 10) || 600;
+            cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+            cv.toBlob((b) => { triggerDownloadBlob(b, "resized.png"); wsStatus.textContent = `${cv.width}×${cv.height}`; }, "image/png");
+          };
+          im.src = URL.createObjectURL(file);
+        };
+      } else if (toolId === "vidframe") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>VIDEO</strong><input id="inp" type="file" accept="video/*" hidden /></div>
+          <div class="actions"><button id="snap" class="btn btn-success" disabled>PNG</button></div>
+        `;
+        wsPreview.style.display = "block";
+        wsPreview.innerHTML = `<video id="vid" controls style="max-width:100%;max-height:320px;border-radius:10px;"></video>`;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), snap = document.getElementById("snap"), vid = document.getElementById("vid");
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => { const f = e.target.files[0]; if (f) { vid.src = URL.createObjectURL(f); snap.disabled = false; } };
+        snap.onclick = () => {
+          const cv = document.createElement("canvas");
+          cv.width = vid.videoWidth; cv.height = vid.videoHeight;
+          cv.getContext("2d").drawImage(vid, 0, 0);
+          cv.toBlob((b) => { triggerDownloadBlob(b, "frame.png"); wsStatus.textContent = "✔ frame.png"; }, "image/png");
+        };
+      } else if (toolId === "split") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>PDF</strong><input id="inp" type="file" accept="application/pdf,.pdf" hidden /></div>
+          <div class="settings-grid">
+            <div class="field"><label>1</label><input id="fromP" type="number" min="1" value="1" /></div>
+            <div class="field"><label>N</label><input id="toP" type="number" min="1" value="1" /></div>
+          </div>
+          <div class="actions"><button id="run" class="btn btn-success" disabled>OK</button></div>
+        `;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), fromEl = document.getElementById("fromP"), toEl = document.getElementById("toP"), run = document.getElementById("run");
+        let bytes = null;
+        dz.onclick = () => inp.click();
+        inp.onchange = async (e) => {
+          const f = e.target.files[0];
+          if (f) {
+            bytes = await f.arrayBuffer();
+            const d = await PDFLib.PDFDocument.load(bytes);
+            toEl.value = d.getPageCount(); run.disabled = false; wsStatus.textContent = `${d.getPageCount()}`;
+          }
+        };
+        run.onclick = async () => {
+          const src = await PDFLib.PDFDocument.load(bytes);
+          const out = await PDFLib.PDFDocument.create();
+          const a = Math.max(1, parseInt(fromEl.value, 10) || 1) - 1;
+          const b = Math.min(src.getPageCount(), parseInt(toEl.value, 10) || 1) - 1;
+          const idxs = []; for (let i = a; i <= b; i++) idxs.push(i);
+          const copied = await out.copyPages(src, idxs);
+          copied.forEach((p) => out.addPage(p));
+          triggerDownloadBlob(new Blob([await out.save()], { type: "application/pdf" }), "split-pages.pdf");
+          wsStatus.textContent = "✔ split-pages.pdf";
+        };
+      } else if (toolId === "rotate") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>PDF</strong><input id="inp" type="file" accept="application/pdf,.pdf" hidden /></div>
+          <div class="settings-grid"><div class="field"><label>°</label><select id="ang"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div></div>
+          <div class="actions"><button id="run" class="btn btn-success" disabled>OK</button></div>
+        `;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), ang = document.getElementById("ang"), run = document.getElementById("run");
+        let file = null;
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => { file = e.target.files[0]; run.disabled = !file; };
+        run.onclick = async () => {
+          const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+          const deg = parseInt(ang.value, 10) || 90;
+          doc.getPages().forEach((p) => p.setRotation(PDFLib.degrees((p.getRotation().angle + deg) % 360)));
+          triggerDownloadBlob(new Blob([await doc.save()], { type: "application/pdf" }), "rotated.pdf");
+          wsStatus.textContent = "✔ rotated.pdf";
+        };
+      } else if (toolId === "numbers") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>PDF</strong><input id="inp" type="file" accept="application/pdf,.pdf" hidden /></div>
+          <div class="actions"><button id="run" class="btn btn-success" disabled>OK</button></div>
+        `;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), run = document.getElementById("run");
+        let file = null;
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => { file = e.target.files[0]; run.disabled = !file; };
+        run.onclick = async () => {
+          const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+          const font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+          const pages = doc.getPages();
+          pages.forEach((p, i) => {
+            const label = `${i + 1} / ${pages.length}`;
+            const tw = font.widthOfTextAtSize(label, 11);
+            p.drawText(label, { x: (p.getSize().width - tw) / 2, y: 20, size: 11, font, color: PDFLib.rgb(0.2, 0.25, 0.35) });
+          });
+          triggerDownloadBlob(new Blob([await doc.save()], { type: "application/pdf" }), "numbered.pdf");
+          wsStatus.textContent = "✔ numbered.pdf";
+        };
+      } else if (toolId === "crop") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>IMG</strong><input id="inp" type="file" accept="image/*" hidden /></div>
+          <div class="settings-grid">
+            <div class="field"><label>Ratio</label><select id="rat"><option value="1">1:1</option><option value="1.777">16:9</option><option value="0.5625">9:16</option></select></div>
+            <div class="field"><label>Scale (%)</label><input id="sc" type="range" min="30" max="100" value="80" /></div>
+          </div>
+          <div class="actions"><button id="run" class="btn btn-success" disabled>PNG</button></div>
+        `;
+        wsPreview.style.display = "block";
+        wsPreview.innerHTML = `<canvas id="cv"></canvas>`;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), rat = document.getElementById("rat"), sc = document.getElementById("sc"), run = document.getElementById("run"), cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+        let im = null;
+        function draw() {
+          if (!im) return;
+          const r = parseFloat(rat.value) || 1, s = (parseInt(sc.value, 10) || 80) / 100;
+          let cw = im.naturalWidth * s, ch = cw / r;
+          if (ch > im.naturalHeight * s) { ch = im.naturalHeight * s; cw = ch * r; }
+          cv.width = Math.round(cw); cv.height = Math.round(ch);
+          ctx.drawImage(im, (im.naturalWidth - cw) / 2, (im.naturalHeight - ch) / 2, cw, ch, 0, 0, cv.width, cv.height);
+        }
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => { const f = e.target.files[0]; if (!f) return; im = new Image(); im.onload = () => { run.disabled = false; draw(); }; im.src = URL.createObjectURL(f); };
+        rat.oninput = sc.oninput = draw;
+        run.onclick = () => cv.toBlob((b) => triggerDownloadBlob(b, "cropped.png"), "image/png");
+      } else if (toolId === "filters") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>IMG</strong><input id="inp" type="file" accept="image/*" hidden /></div>
+          <div class="settings-grid">
+            <div class="field"><label>Brightness (%)</label><input id="b" type="range" min="50" max="150" value="100" /></div>
+            <div class="field"><label>Contrast (%)</label><input id="c" type="range" min="50" max="170" value="100" /></div>
+            <div class="field"><label>Saturation (%)</label><input id="s" type="range" min="0" max="200" value="100" /></div>
+          </div>
+          <div class="actions"><button id="run" class="btn btn-success" disabled>PNG</button></div>
+        `;
+        wsPreview.style.display = "block";
+        wsPreview.innerHTML = `<canvas id="cv"></canvas>`;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), b = document.getElementById("b"), c = document.getElementById("c"), s = document.getElementById("s"), run = document.getElementById("run"), cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+        let im = null;
+        function draw() {
+          if (!im) return;
+          ctx.save(); ctx.clearRect(0, 0, cv.width, cv.height);
+          ctx.filter = `brightness(${b.value}%) contrast(${c.value}%) saturate(${s.value}%)`;
+          ctx.drawImage(im, 0, 0, cv.width, cv.height); ctx.restore();
+        }
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => { const f = e.target.files[0]; if (!f) return; im = new Image(); im.onload = () => { cv.width = im.naturalWidth; cv.height = im.naturalHeight; run.disabled = false; draw(); }; im.src = URL.createObjectURL(f); };
+        b.oninput = c.oninput = s.oninput = draw;
+        run.onclick = () => cv.toBlob((b) => triggerDownloadBlob(b, "filtered.png"), "image/png");
+      } else if (toolId === "qr") {
+        wsBody.innerHTML = `
+          <div class="field" style="margin-bottom:12px;"><label>QR</label><input id="qt" type="text" placeholder="https://..." /></div>
+          <div class="actions"><button id="gen" class="btn btn-primary">QR</button><button id="dl" class="btn btn-success" disabled>PNG</button></div>
+        `;
+        wsPreview.style.display = "block";
+        wsPreview.innerHTML = `<div id="qrb" style="display:inline-block;padding:14px;background:#fff;border-radius:12px;"></div>`;
+        const qt = document.getElementById("qt"), gen = document.getElementById("gen"), dl = document.getElementById("dl"), qrb = document.getElementById("qrb");
+        gen.onclick = () => { qrb.innerHTML = ""; if (!qt.value.trim()) return; new QRCode(qrb, { text: qt.value.trim(), width: 240, height: 240 }); dl.disabled = false; };
+        dl.onclick = () => { const im = qrb.querySelector("img"); if (im && im.src) { const a = document.createElement("a"); a.href = im.src; a.download = "qr.png"; a.click(); } };
+      } else if (toolId === "text") {
+        wsBody.innerHTML = `
+          <div class="field" style="margin-bottom:12px;"><label>TXT</label><textarea id="ta" placeholder="..."></textarea></div>
+          <div class="actions">
+            <button id="sp" class="btn btn-primary">Spaces</button>
+            <button id="em" class="btn btn-primary">Lines</button>
+            <button id="cp" class="btn btn-success">Copy</button>
+          </div>
+        `;
+        const ta = document.getElementById("ta");
+        function upd() {
+          const w = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+          wsStatus.textContent = `${w} | ${ta.value.length}`;
+        }
+        ta.oninput = upd;
+        document.getElementById("sp").onclick = () => { ta.value = ta.value.replace(/[ \t]+/g, " ").trim(); upd(); };
+        document.getElementById("em").onclick = () => { ta.value = ta.value.split(/\r?\n/).filter((l) => l.trim()).join("\n"); upd(); };
+        document.getElementById("cp").onclick = () => { navigator.clipboard?.writeText(ta.value); wsStatus.textContent += " ✔"; };
+      } else if (toolId === "pdf2text") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>PDF</strong><input id="inp" type="file" accept="application/pdf,.pdf" hidden /></div>
+          <div class="field" style="margin-bottom:12px;"><label>TXT</label><textarea id="outTxt"></textarea></div>
+          <div class="actions"><button id="cpPdf" class="btn btn-success">Copy</button></div>
+        `;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), outTxt = document.getElementById("outTxt"), cpPdf = document.getElementById("cpPdf");
+        dz.onclick = () => inp.click();
+        inp.onchange = async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          wsStatus.textContent = "...";
+          const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+          let full = "";
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            full += `[${i}]\n` + content.items.map((it) => it.str).join(" ") + "\n\n";
+          }
+          outTxt.value = full.trim();
+          wsStatus.textContent = `${pdf.numPages}`;
+        };
+        cpPdf.onclick = () => { navigator.clipboard?.writeText(outTxt.value); wsStatus.textContent = "✔"; };
+      } else if (toolId === "img2b64") {
+        wsBody.innerHTML = `
+          <div id="dz" class="dropzone"><strong>IMG</strong><input id="inp" type="file" accept="image/*" hidden /></div>
+          <div class="field" style="margin-bottom:12px;"><label>Base64</label><textarea id="b64Out"></textarea></div>
+          <div class="actions"><button id="cpB64" class="btn btn-success">Copy</button></div>
+        `;
+        const dz = document.getElementById("dz"), inp = document.getElementById("inp"), b64Out = document.getElementById("b64Out"), cpB64 = document.getElementById("cpB64");
+        dz.onclick = () => inp.click();
+        inp.onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const rd = new FileReader();
+          rd.onload = () => { b64Out.value = rd.result; wsStatus.textContent = `${(rd.result.length / 1024).toFixed(1)} KB`; };
+          rd.readAsDataURL(f);
+        };
+        cpB64.onclick = () => { navigator.clipboard?.writeText(b64Out.value); wsStatus.textContent = "✔"; };
+      } else if (toolId === "passgen") {
+        wsBody.innerHTML = `
+          <div class="settings-grid">
+            <div class="field"><label>8 - 32</label><input id="plen" type="number" min="8" max="32" value="16" /></div>
+          </div>
+          <div class="field" style="margin-bottom:12px;"><label>Password</label><input id="pout" type="text" readonly /></div>
+          <div class="actions">
+            <button id="pgen" class="btn btn-primary">Generate</button>
+            <button id="pcp" class="btn btn-success">Copy</button>
+          </div>
+        `;
+        const plen = document.getElementById("plen"), pout = document.getElementById("pout");
+        function makePass() {
+          const len = Math.min(32, Math.max(8, parseInt(plen.value, 10) || 16));
+          const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*";
+          let res = "";
+          for (let i = 0; i < len; i++) res += chars[Math.floor(Math.random() * chars.length)];
+          pout.value = res;
+        }
+        makePass();
+        document.getElementById("pgen").onclick = makePass;
+        document.getElementById("pcp").onclick = () => { navigator.clipboard?.writeText(pout.value); wsStatus.textContent = "✔"; };
+      }
+    }
+  </script>
+</body>
+</html>
