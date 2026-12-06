@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FileWiz — Global Smart Tools (15 Tools)</title>
+  <title>FileWiz — Global Smart Tools (16 Tools)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -441,7 +441,7 @@
 
     <nav class="filter-strip">
       <div class="filter-pills">
-        <button type="button" class="pill-btn active" data-filter="all" onclick="filterTools('all', this)">الكل (15)</button>
+        <button type="button" class="pill-btn active" data-filter="all" onclick="filterTools('all', this)">الكل (16)</button>
         <button type="button" class="pill-btn" data-filter="pdf" onclick="filterTools('pdf', this)">أدوات PDF</button>
         <button type="button" class="pill-btn" data-filter="image" onclick="filterTools('image', this)">أدوات الصور</button>
         <button type="button" class="pill-btn" data-filter="video" onclick="filterTools('video', this)">أدوات الفيديو والنصوص</button>
@@ -549,7 +549,17 @@
       </article>
 
       <article class="tool-card" data-tool="split" data-cat="pdf">
-        <div>
+   <article class="tool-card" data-tool="vidcompress" data-cat="video">
+  <div>
+    <div class="card-top">
+      <span class="ready-tag">جاهز للاستخدام</span>
+      <span class="tool-icon">VID</span>
+    </div>
+    <h3>ضغط الفيديوهات الذكي</h3>
+    <p>قلّل حجم الفيديو محلياً داخل المتصفح مع التحكم في الدقة والجودة وعرض نسبة التوفير الفورية.</p>
+  </div>
+  <button type="button" class="open-btn" onclick="openTool('vidcompress')">فتح الأداة الآن ←</button>
+</article>     <div>
           <div class="card-top">
             <span class="ready-tag">جاهز للاستخدام</span>
             <span class="tool-icon">PDF</span>
@@ -699,7 +709,7 @@
     const I18N = {
       ar: {
         dir: "rtl",
-        all: "الكل (15)",
+        all: "الكل (16)",
         pdf: "أدوات PDF",
         image: "أدوات الصور",
         video: "أدوات الفيديو والنصوص",
@@ -720,6 +730,7 @@
           merge: ["دمج ملفات PDF", "ادمج عدة ملفات PDF في مستند واحد مرتب بسهولة وسرعة فائقة داخل المتصفح."],
           resize: ["تغيير مقاسات الصور", "عدّل أبعاد الصور بالبكسل لتناسب السوشيال ميديا والمواقع."],
           vidframe: ["استخراج لقطات من الفيديو", "أوقف الفيديو عند أي ثانية والتقط صورة ثابتة عالية الجودة بصيغة PNG."],
+          vidcompress: ["ضغط الفيديوهات الذكي", "قلّل حجم الفيديو محلياً داخل المتصفح مع التحكم في الدقة والجودة وعرض نسبة التوفير."],
           split: ["تقسيم ملفات PDF", "استخرج نطاق صفحات محدد من ملف PDF بسرعة وأمان داخل المتصفح."],
           rotate: ["تدوير صفحات PDF", "لف صفحات ملف PDF بزاوية 90° أو 180° أو 270° وحفظ النسخة المعدلة."],
           numbers: ["ترقيم صفحات PDF", "إضافة أرقام الصفحات تلقائياً أسفل كل صفحة في ملف PDF بخط واضح."],
@@ -734,7 +745,7 @@
       },
       en: {
         dir: "ltr",
-        all: "All (15)",
+        all: "All (16)",
         pdf: "PDF Tools",
         image: "Image Tools",
         video: "Video & Text Tools",
@@ -755,6 +766,7 @@
           merge: ["Merge PDF Files", "Combine multiple PDF files into one organized document locally."],
           resize: ["Resize Images", "Adjust image width and height in pixels for web and social media."],
           vidframe: ["Video Frame Extractor", "Pause at any second and capture a crisp PNG frame in-browser."],
+          vidcompress: ["Smart Video Compressor", "Reduce video file size locally in-browser with resolution and bitrate control."],
           split: ["Split PDF", "Extract a specific page range from a PDF document safely."],
           rotate: ["Rotate PDF Pages", "Rotate PDF pages by 90°, 180°, or 270° and download."],
           numbers: ["Number PDF Pages", "Automatically add page numbers at the bottom of each page."],
@@ -769,7 +781,7 @@
       },
       fr: {
         dir: "ltr",
-        all: "Tout (15)",
+        all: "Tout (16)",
         pdf: "Outils PDF",
         image: "Outils Image",
         video: "Vidéo & Texte",
@@ -790,6 +802,7 @@
           merge: ["Fusionner PDF", "Combinez plusieurs fichiers PDF en un seul document."],
           resize: ["Redimensionner images", "Modifiez la largeur et la hauteur en pixels facilement."],
           vidframe: ["Capture vidéo", "Mettez en pause à tout moment et exportez une image PNG."],
+          vidcompress: ["Compresseur Vidéo", "Réduisez la taille de vos vidéos localement avec contrôle de résolution et débit."],
           split: ["Diviser PDF", "Extrayez une plage de pages d'un fichier PDF."],
           rotate: ["Pivoter PDF", "Tournez les pages PDF à 90°, 180° ou 270°."],
           numbers: ["Numéroter PDF", "Ajoutez automatiquement les numéros de page en bas."],
@@ -804,7 +817,7 @@
       },
       es: {
         dir: "ltr",
-        all: "Todo (15)",
+        all: "Todo (16)",
         pdf: "Herramientas PDF",
         image: "Herramientas Imagen",
         video: "Video y Texto",
@@ -825,6 +838,7 @@
           merge: ["Unir archivos PDF", "Combina varios PDF en un solo documento fácilmente."],
           resize: ["Redimensionar imágenes", "Cambia el ancho y alto en píxeles para redes o web."],
           vidframe: ["Capturar fotograma", "Pausa el video en cualquier segundo y guarda en PNG."],
+          vidcompress: ["Compresor de Video", "Reduce el peso de tus videos localmente con control de resolución y calidad."],
           split: ["Dividir PDF", "Extrae un rango de páginas específico de un PDF."],
           rotate: ["Rotar páginas PDF", "Gira páginas PDF 90°, 180° o 270° y descarga."],
           numbers: ["Numerar páginas PDF", "Añade números de página automáticamente al pie."],
@@ -839,7 +853,7 @@
       },
       de: {
         dir: "ltr",
-        all: "Alle (15)",
+        all: "Alle (16)",
         pdf: "PDF-Tools",
         image: "Bild-Tools",
         video: "Video & Text",
@@ -860,6 +874,7 @@
           merge: ["PDF zusammenfügen", "Kombinieren Sie mehrere PDF-Dateien lokal zu einer Datei."],
           resize: ["Bilder skalieren", "Passen Sie Breite und Höhe in Pixeln für Web und Social Media an."],
           vidframe: ["Video-Frame extrahieren", "Halten Sie das Video an und speichern Sie ein PNG-Standbild."],
+          vidcompress: ["Video-Komprimierung", "Verkleinern Sie Videodateien lokal im Browser mit Auflösungs- und Bitratensteuerung."],
           split: ["PDF teilen", "Extrahieren Sie einen bestimmten Seitenbereich aus einer PDF."],
           rotate: ["PDF-Seiten drehen", "Drehen Sie PDF-Seiten um 90°, 180° oder 270°."],
           numbers: ["PDF-Seiten nummerieren", "Fügen Sie unten automatisch Seitenzahlen hinzu."],
@@ -1335,6 +1350,127 @@
         makePass();
         document.getElementById("pgen").onclick = makePass;
         document.getElementById("pcp").onclick = () => { navigator.clipboard?.writeText(pout.value); wsStatus.textContent = "✔"; };
+       } else if (toolId === "vidcompress") {
+  wsBody.innerHTML = `
+    <div id="dz" class="dropzone"><strong>VIDEO (MP4 / WEBM / MOV)</strong><input id="inp" type="file" accept="video/*" hidden /></div>
+    <div class="settings-grid">
+      <div class="field">
+        <label>Resolution</label>
+        <select id="vres">
+          <option value="1">Original</option>
+          <option value="720" selected>720p (HD)</option>
+          <option value="480">480p (SD)</option>
+          <option value="360">360p (Small)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Bitrate (Quality)</label>
+        <select id="vbit">
+          <option value="2500000">High (2.5 Mbps)</option>
+          <option value="1200000" selected>Balanced (1.2 Mbps)</option>
+          <option value="600000">Max Compression (600 Kbps)</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="run" class="btn btn-success" disabled>Compress & Download</button>
+    </div>
+  `;
+  const dz = document.getElementById("dz"),
+        inp = document.getElementById("inp"),
+        vres = document.getElementById("vres"),
+        vbit = document.getElementById("vbit"),
+        run = document.getElementById("run");
+  let file = null;
+
+  dz.onclick = () => inp.click();
+  inp.onchange = (e) => {
+    file = e.target.files[0];
+    run.disabled = !file;
+    if (file) {
+      wsStatus.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+    }
+  };
+
+  run.onclick = async () => {
+    if (!file) return;
+    run.disabled = true;
+    wsStatus.textContent = "⏳ Processing video in browser...";
+
+    const vid = document.createElement("video");
+    vid.src = URL.createObjectURL(file);
+    vid.muted = false;
+    vid.playsInline = true;
+
+    await new Promise((res) => (vid.onloadedmetadata = res));
+
+    const targetH = vres.value === "1" ? vid.videoHeight : Math.min(vid.videoHeight, parseInt(vres.value, 10));
+    const scale = targetH / vid.videoHeight;
+    const targetW = Math.round(vid.videoWidth * scale);
+
+    const cv = document.createElement("canvas");
+    cv.width = targetW;
+    cv.height = targetH;
+    const ctx = cv.getContext("2d");
+
+    const canvasStream = cv.captureStream(30);
+    let combinedStream = canvasStream;
+
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioCtx.createMediaElementSource(vid);
+      const dest = audioCtx.createMediaStreamDestination();
+      source.connect(dest);
+      if (dest.stream.getAudioTracks().length > 0) {
+        combinedStream = new MediaStream([
+          ...canvasStream.getVideoTracks(),
+          ...dest.stream.getAudioTracks()
+        ]);
+      }
+    } catch (e) {}
+
+    const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
+      ? "video/webm;codecs=vp9,opus"
+      : "video/webm";
+
+    const recorder = new MediaRecorder(combinedStream, {
+      mimeType: mime,
+      videoBitsPerSecond: parseInt(vbit.value, 10)
+    });
+
+    const chunks = [];
+    recorder.ondataavailable = (e) => {
+      if (e.data.size > 0) chunks.push(e.data);
+    };
+
+    recorder.onstop = () => {
+      const outBlob = new Blob(chunks, { type: "video/webm" });
+      const origMB = (file.size / (1024 * 1024)).toFixed(2);
+      const newMB = (outBlob.size / (1024 * 1024)).toFixed(2);
+      const saved = Math.max(0, Math.round((1 - outBlob.size / file.size) * 100));
+      triggerDownloadBlob(outBlob, `compressed-${file.name.replace(/\.[^.]+$/, "")}.webm`);
+      wsStatus.textContent = `✔ ${origMB} MB → ${newMB} MB (-${saved}%)`;
+      run.disabled = false;
+      URL.revokeObjectURL(vid.src);
+    };
+
+    recorder.start();
+    vid.play();
+
+    function renderFrame() {
+      if (vid.paused || vid.ended) return;
+      ctx.drawImage(vid, 0, 0, targetW, targetH);
+      const pct = Math.min(99, Math.round((vid.currentTime / vid.duration) * 100));
+      wsStatus.textContent = `⏳ Compressing... ${pct}%`;
+      requestAnimationFrame(renderFrame);
+    }
+
+    vid.onplay = renderFrame;
+    vid.onended = () => {
+      if (recorder.state !== "inactive") recorder.stop();
+    };
+  };
+} 
       }
     }
   </script>
